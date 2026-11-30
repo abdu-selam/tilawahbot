@@ -281,9 +281,6 @@ export const nextQariForSura = async (ctx: CallbackQueryContext<Context>) => {
   }
 
   await answerCallback(ctx);
-  if (ctx.chat?.id && ctx.msg?.message_id) {
-    await ctx.api.deleteMessage(ctx.chat.id, ctx.msg.message_id);
-  }
 
   const keyboard = generateQariKeyboard(
     qaris,
